@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
 import {
   parseFrontmatter,
   validateSkillDir,
@@ -156,6 +160,169 @@ jobs:
   assert.match(failRun.stdout, /missing a valid reverse-DNS expo\.android\.package/);
 
   fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('dotnet-modular-monolith-vsa auditor catches DbContext-in-Razor, raw SqlCommand, and cross-feature coupling', () => {
+  const tmp = makeTempDir('dotnet-vsa-');
+  const script = path.join(
+    repoRoot,
+    'skills',
+    'dotnet-modular-monolith-vsa',
+    'scripts',
+    'audit-dotnet-boundaries.mjs'
+  );
+
+  // Clean VSA slice passes
+  fs.mkdirSync(path.join(tmp, 'src', 'Shared', 'Data'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'src', 'Features', 'Orders', 'Create'), { recursive: true });
+  fs.writeFileSync(
+    path.join(tmp, 'src', 'Shared', 'Data', 'Executor.cs'),
+    'using Microsoft.Data.SqlClient;\npublic class Executor { void Run() { _ = new SqlCommand("p"); } }\n'
+  );
+  fs.writeFileSync(
+    path.join(tmp, 'src', 'Features', 'Orders', 'Create', 'Handler.cs'),
+    'using MyApp.Shared.Data;\npublic class Handler {}\n'
+  );
+  fs.writeFileSync(
+    path.join(tmp, 'src', 'Features', 'Orders', 'OrdersPage.razor'),
+    '@inject Handler Handler\n<h1>Orders</h1>\n'
+  );
+
+  const okRun = spawnSync(process.execPath, [script, tmp], { encoding: 'utf8' });
+  assert.equal(okRun.status, 0, `${okRun.stdout}\n${okRun.stderr}`);
+
+  // Introduce all 3 boundary violations
+  fs.writeFileSync(
+    path.join(tmp, 'src', 'Features', 'Orders', 'OrdersPage.razor'),
+    '@inject AppDbContext Db\n<h1>Orders</h1>\n'
+  );
+  fs.writeFileSync(
+    path.join(tmp, 'src', 'Features', 'Orders', 'Create', 'Handler.cs'),
+    'using MyApp.Features.Billing;\npublic class Handler { void Bad() { _ = new SqlCommand("x"); } }\n'
+  );
+
+  const failRun = spawnSync(process.execPath, [script, tmp], { encoding: 'utf8' });
+  assert.equal(failRun.status, 1);
+  assert.match(failRun.stdout, /Direct DbContext usage in \.razor/);
+  assert.match(failRun.stdout, /Raw `new SqlCommand/);
+  assert.match(failRun.stdout, /Cross-feature dependency from Features\/Orders -> Features\/Billing/);
+
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('api-latency-contract-gate passes fast valid contracts and fails missing fields or latency regressions', async () => {
+  const tmp = makeTempDir('api-gate-');
+  const script = path.join(
+    repoRoot,
+    'skills',
+    'api-latency-contract-gate',
+    'scripts',
+    'run-contract-gate.mjs'
+  );
+
+  const server = http.createServer((req, res) => {
+    if (req.url === '/health') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'ok', meta: { version: '1.1.0' } }));
+    } else if (req.url === '/slow') {
+      setTimeout(() => {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ status: 'slow' }));
+      }, 60);
+    } else {
+      res.writeHead(404);
+      res.end();
+    }
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  try {
+    // 1. Passing contract & budget
+    const passConfig = path.join(tmp, 'pass.json');
+    fs.writeFileSync(
+      passConfig,
+      JSON.stringify({
+        baseUrl,
+        defaultWarmup: 1,
+        defaultIterations: 3,
+        endpoints: [
+          {
+            name: 'Health',
+            path: '/health',
+            expectedStatus: 200,
+            maxP95Ms: 500,
+            requiredFields: ['status', 'meta.version'],
+          },
+        ],
+      })
+    );
+
+    const { stdout: passOut } = await execFileAsync(process.execPath, [script, passConfig]);
+    assert.match(passOut, /\| PASS \| `GET \/health`/);
+
+    // 2. Missing JSON contract field fails
+    const missingFieldConfig = path.join(tmp, 'missing.json');
+    fs.writeFileSync(
+      missingFieldConfig,
+      JSON.stringify({
+        baseUrl,
+        defaultWarmup: 0,
+        defaultIterations: 2,
+        endpoints: [
+          {
+            name: 'Health Missing',
+            path: '/health',
+            expectedStatus: 200,
+            requiredFields: ['status', 'meta.missingField'],
+          },
+        ],
+      })
+    );
+
+    await assert.rejects(
+      execFileAsync(process.execPath, [script, missingFieldConfig]),
+      (err) => {
+        assert.equal(err.code, 1);
+        assert.match(err.stdout, /Missing required JSON field\(s\): meta\.missingField/);
+        return true;
+      }
+    );
+
+    // 3. Slow endpoint breaches maxP95Ms budget
+    const slowConfig = path.join(tmp, 'slow.json');
+    fs.writeFileSync(
+      slowConfig,
+      JSON.stringify({
+        baseUrl,
+        defaultWarmup: 0,
+        defaultIterations: 2,
+        endpoints: [
+          {
+            name: 'Slow Endpoint',
+            path: '/slow',
+            expectedStatus: 200,
+            maxP95Ms: 15,
+            requiredFields: ['status'],
+          },
+        ],
+      })
+    );
+
+    await assert.rejects(
+      execFileAsync(process.execPath, [script, slowConfig]),
+      (err) => {
+        assert.equal(err.code, 1);
+        assert.match(err.stdout, /p95 latency .* exceeded budget 15ms/);
+        return true;
+      }
+    );
+  } finally {
+    server.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('repo-level validate-skills.mjs exits 0 with zero errors', () => {

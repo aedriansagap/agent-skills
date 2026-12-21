@@ -1,6 +1,6 @@
 {
   "name": "@aedriansagap/agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Production-grade AI Agent Skills following the agentskills.io open standard.",
@@ -22,6 +22,10 @@
     "agentskills",
     "expo",
     "react-native",
+    "dotnet",
+    "sql",
+    "state-machine",
+    "performance-testing",
     "github-actions",
     "claude-code",
     "codex",

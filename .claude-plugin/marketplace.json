@@ -1,19 +1,41 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "aedriansagap-skills",
-  "description": "Battle-tested AI Agent Skills for Expo/React Native APK releases, offline query caching, GitHub Actions CI hardening, monolith screen refactoring, and Agent Skills spec validation.",
-  "version": "1.0.0",
+  "description": "Battle-tested AI Agent Skills for Mobile/Expo CI, Offline Caching, GitHub Actions Hardening, Monolith Refactoring, .NET Modular Monoliths, Stored-Proc CQRS, Workflow State Machines, API Latency Gates, and Resilient API Clients.",
+  "version": "1.1.0",
   "owner": {
     "name": "Aedrian Sagap",
     "url": "https://github.com/aedriansagap"
   },
   "plugins": [
     {
+      "name": "full-stack-pack",
+      "displayName": "Full-Stack Production Pack (All 10 Skills)",
+      "description": "Complete bundle of all 10 production skills spanning Mobile/Expo, GitHub Actions CI, .NET VSA/SQL Architecture, Workflow State Machines, API Performance Gates, and Skill Tooling.",
+      "version": "1.1.0",
+      "category": "engineering",
+      "tags": ["expo", "react-native", "dotnet", "github-actions", "api", "testing", "skills"],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/expo-android-apk-release",
+        "./skills/react-native-offline-cache",
+        "./skills/pr-ci-hardener",
+        "./skills/monolith-screen-refactor",
+        "./skills/skill-auditor-validator",
+        "./skills/dotnet-modular-monolith-vsa",
+        "./skills/stored-proc-cqrs-lite",
+        "./skills/workflow-state-machine-guard",
+        "./skills/api-latency-contract-gate",
+        "./skills/resilient-api-client"
+      ]
+    },
+    {
       "name": "mobile-ci-pack",
       "displayName": "Mobile & CI Production Pack",
-      "description": "All 5 starter skills: Expo Android APK releases, React Native offline query cache, PR CI hardening, monolith screen refactoring, and Agent Skills validation.",
-      "version": "1.0.0",
-      "category": "engineering",
+      "description": "Wave 1 pack: Expo Android APK releases, React Native offline query cache, PR CI hardening, monolith screen refactoring, and Agent Skills validation.",
+      "version": "1.1.0",
+      "category": "mobile",
       "tags": ["expo", "react-native", "github-actions", "testing", "skills"],
       "source": "./",
       "strict": false,
@@ -23,6 +45,23 @@
         "./skills/pr-ci-hardener",
         "./skills/monolith-screen-refactor",
         "./skills/skill-auditor-validator"
+      ]
+    },
+    {
+      "name": "backend-reliability-pack",
+      "displayName": "Backend Architecture & API Reliability Pack",
+      "description": "Wave 2 pack: .NET Modular Monolith VSA, Stored-Procedure CQRS-lite, Workflow State Machine Guard, Zero-Docker API Latency & Contract Gate, and Resilient API Client.",
+      "version": "1.1.0",
+      "category": "backend",
+      "tags": ["dotnet", "blazor", "sql", "state-machine", "performance", "api"],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dotnet-modular-monolith-vsa",
+        "./skills/stored-proc-cqrs-lite",
+        "./skills/workflow-state-machine-guard",
+        "./skills/api-latency-contract-gate",
+        "./skills/resilient-api-client"
       ]
     },
     {
@@ -79,6 +118,61 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/skill-auditor-validator"]
+    },
+    {
+      "name": "dotnet-modular-monolith-vsa",
+      "displayName": ".NET Modular Monolith + Vertical Slice Architecture",
+      "description": "Structures and incrementally migrates ASP.NET Core / Blazor apps into isolated Features/ and Shared/ slices with automated boundary audits.",
+      "version": "1.0.0",
+      "category": "backend",
+      "tags": ["dotnet", "aspnet", "blazor", "modular-monolith", "vsa"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/dotnet-modular-monolith-vsa"]
+    },
+    {
+      "name": "stored-proc-cqrs-lite",
+      "displayName": "Stored-Procedure-First CQRS-Lite",
+      "description": "Eliminates raw SqlCommand boilerplate via a typed IStoredProcedureExecutor, safe parameter builders, and static SQL contract tests.",
+      "version": "1.0.0",
+      "category": "database",
+      "tags": ["dotnet", "sql-server", "postgresql", "cqrs", "stored-procedures"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/stored-proc-cqrs-lite"]
+    },
+    {
+      "name": "workflow-state-machine-guard",
+      "displayName": "Workflow State Machine Guard",
+      "description": "Replaces scattered status magic strings with a deny-by-default transition matrix, role guards, optimistic concurrency, and audit codes.",
+      "version": "1.0.0",
+      "category": "domain",
+      "tags": ["state-machine", "workflow", "domain-modeling", "typescript", "dotnet"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/workflow-state-machine-guard"]
+    },
+    {
+      "name": "api-latency-contract-gate",
+      "displayName": "Zero-Docker API Latency & Contract Gate",
+      "description": "Measures p50/p95/p99 endpoint latency budgets and validates required JSON contract fields directly in GitHub Actions with zero external deps.",
+      "version": "1.0.0",
+      "category": "performance",
+      "tags": ["performance", "latency", "api", "contract-testing", "github-actions"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/api-latency-contract-gate"]
+    },
+    {
+      "name": "resilient-api-client",
+      "displayName": "Resilient Typed API Client",
+      "description": "Builds typed TypeScript fetch clients with AbortSignal cancellation, HTTP 429 Retry-After backoff, and structured ApiError flags.",
+      "version": "1.0.0",
+      "category": "api",
+      "tags": ["typescript", "fetch", "retry", "abort-controller", "api-client"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/resilient-api-client"]
     }
   ]
 }
