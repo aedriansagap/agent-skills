@@ -5,9 +5,12 @@
 **Production-grade, battle-tested AI Agent Skills built to the open [Agent Skills (`agentskills.io`)](https://agentskills.io) standard.**
 
 [![Agent Skills Spec](https://img.shields.io/badge/Spec-agentskills.io-111827?style=flat-square)](https://agentskills.io/specification)
+[![Live Landing Page](https://img.shields.io/badge/Catalog%20Site-GitHub%20Pages-C53E1B?style=flat-square)](https://aedriansagap.github.io/agent-skills/)
 [![Validate Skills CI](https://img.shields.io/github/actions/workflow/status/aedriansagap/agent-skills/validate-skills.yml?style=flat-square&label=Spec%20CI)](https://github.com/aedriansagap/agent-skills/actions/workflows/validate-skills.yml)
 [![Skills Count](https://img.shields.io/badge/Skills-10%20Production-6366F1?style=flat-square)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
+
+**[Explore the Interactive Catalog Site →](https://aedriansagap.github.io/agent-skills/)**
 
 Works with **Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, **Gemini CLI**, **GitHub Copilot**, and 70+ agents via `npx skills`.
 

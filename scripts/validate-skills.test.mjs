@@ -325,6 +325,41 @@ test('api-latency-contract-gate passes fast valid contracts and fails missing fi
   }
 });
 
+test('site/skills-data.js stays in exact parity with skills/ directory', async () => {
+  const { discoverSkillDirs, parseFrontmatter } = await import(
+    '../skills/skill-auditor-validator/scripts/validate-skill.mjs'
+  );
+  const { SKILLS } = await import('../site/skills-data.js');
+
+  const diskDirs = discoverSkillDirs(path.join(repoRoot, 'skills'));
+  const diskNames = diskDirs.map((d) => path.basename(d)).sort();
+  const siteNames = SKILLS.map((s) => s.name).sort();
+  assert.deepEqual(siteNames, diskNames, 'site/skills-data.js must list every skill in skills/');
+
+  for (const skill of SKILLS) {
+    const dir = path.join(repoRoot, 'skills', skill.name);
+    const md = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
+    const { totalLines } = parseFrontmatter(md);
+    assert.equal(skill.lines, totalLines, `Line count mismatch for ${skill.name}`);
+
+    const refs = fs.existsSync(path.join(dir, 'references'))
+      ? fs.readdirSync(path.join(dir, 'references')).sort()
+      : [];
+    const scripts = fs.existsSync(path.join(dir, 'scripts'))
+      ? fs.readdirSync(path.join(dir, 'scripts')).sort()
+      : [];
+    assert.deepEqual([...skill.refs].sort(), refs, `Refs mismatch for ${skill.name}`);
+    assert.deepEqual([...skill.scripts].sort(), scripts, `Scripts mismatch for ${skill.name}`);
+  }
+
+  for (const file of ['site/skills-data.js', 'site/app.js']) {
+    const syntax = spawnSync(process.execPath, ['--check', path.join(repoRoot, file)], {
+      encoding: 'utf8',
+    });
+    assert.equal(syntax.status, 0, `Syntax error in ${file}: ${syntax.stderr}`);
+  }
+});
+
 test('repo-level validate-skills.mjs exits 0 with zero errors', () => {
   const script = path.join(repoRoot, 'scripts', 'validate-skills.mjs');
   const run = spawnSync(process.execPath, [script], { encoding: 'utf8' });

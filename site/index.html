@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Skills — Production AI Coding Skills by Aedrian Sagap</title>
+    <meta
+      name="description"
+      content="10 battle-tested AI Agent Skills following the agentskills.io standard with 5 zero-dependency CLI auditors for Expo Android APK releases, React Native offline caching, GitHub Actions CI hardening, .NET Modular Monoliths, and API latency gates."
+    />
+    <meta property="og:title" content="Agent Skills — aedriansagap/agent-skills" />
+    <meta
+      property="og:description"
+      content="Production-grade AI Agent Skills with deterministic Node.js CLI auditors. Install via npx skills add aedriansagap/agent-skills or Claude Code Marketplace."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aedriansagap.github.io/agent-skills/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171614'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%23FCFBF8'%3EAS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="nav-brand">
+          <span class="brand-mark" aria-hidden="true">AS</span>
+          <span>aedriansagap<span class="brand-sep">/</span>agent-skills</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#catalog">Catalog</a>
+          <a href="#architecture">How It Works</a>
+          <a href="#open-core">Open-Core &amp; Pro</a>
+          <a href="https://github.com/aedriansagap/agent-skills/blob/main/docs/AUTHORING.md" target="_blank" rel="noreferrer">Authoring Spec</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://github.com/aedriansagap/agent-skills/releases/tag/v1.1.0"
+            class="version-tag"
+            id="header-version"
+            target="_blank"
+            rel="noreferrer"
+          >v1.1.0</a>
+          <a
+            href="https://github.com/aedriansagap/agent-skills"
+            class="btn btn-primary btn-sm"
+            id="header-github-link"
+            target="_blank"
+            rel="noreferrer"
+          >GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="hero-kicker">agentskills.io Open Standard · MIT Core</p>
+            <h1 class="hero-title">Production skills your coding agent can actually run.</h1>
+            <p class="hero-lead">
+              Ten battle-tested engineering playbooks—each under 85 lines, paired with focused references and
+              zero-dependency Node.js CLI auditors—for Expo releases, GitHub Actions hardening, .NET VSA
+              architectures, and API latency gates.
+            </p>
+
+            <div class="install-box" aria-label="Install commands by agent">
+              <div class="install-tabs" role="tablist" aria-label="Target agent platform">
+                <button
+                  type="button"
+                  class="install-tab"
+                  id="install-tab-npx"
+                  role="tab"
+                  aria-selected="true"
+                  data-agent="npx"
+                >skills.sh (npx)</button>
+                <button
+                  type="button"
+                  class="install-tab"
+                  id="install-tab-claude"
+                  role="tab"
+                  aria-selected="false"
+                  data-agent="claude"
+                >Claude Code</button>
+                <button
+                  type="button"
+                  class="install-tab"
+                  id="install-tab-gemini"
+                  role="tab"
+                  aria-selected="false"
+                  data-agent="gemini"
+                >Gemini CLI</button>
+                <button
+                  type="button"
+                  class="install-tab"
+                  id="install-tab-manual"
+                  role="tab"
+                  aria-selected="false"
+                  data-agent="manual"
+                >Antigravity / Codex</button>
+              </div>
+
+              <div class="install-cmd-row">
+                <pre class="install-cmd" id="hero-install-cmd"><span class="cmd-prompt">$</span>npx skills add aedriansagap/agent-skills</pre>
+                <button type="button" class="copy-btn" id="hero-copy-btn">Copy</button>
+              </div>
+
+              <div class="install-note" id="hero-install-note">
+                Works across 70+ agents (Cursor, Codex, Claude Code, Copilot, Cline) via Vercel's open skills CLI.
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn btn-accent" id="hero-browse-btn">Browse 10 Skills</a>
+              <a
+                href="https://github.com/aedriansagap/agent-skills"
+                class="btn btn-outline"
+                id="hero-repo-btn"
+                target="_blank"
+                rel="noreferrer"
+              >Inspect Source on GitHub</a>
+            </div>
+          </div>
+
+          <!-- Interactive Live CLI Proof Terminal -->
+          <div class="terminal-card" aria-label="Real CLI auditor output preview">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="terminal-demo-tabs" role="tablist" aria-label="CLI output examples">
+                <button
+                  type="button"
+                  class="demo-tab"
+                  id="demo-tab-validate"
+                  role="tab"
+                  aria-selected="true"
+                  data-demo="validate"
+                >Spec Audit</button>
+                <button
+                  type="button"
+                  class="demo-tab"
+                  id="demo-tab-latency"
+                  role="tab"
+                  aria-selected="false"
+                  data-demo="latency"
+                >API Gate</button>
+                <button
+                  type="button"
+                  class="demo-tab"
+                  id="demo-tab-dotnet"
+                  role="tab"
+                  aria-selected="false"
+                  data-demo="dotnet"
+                >.NET VSA</button>
+              </div>
+            </div>
+
+            <div class="terminal-body" id="terminal-output" role="region" aria-live="polite"></div>
+
+            <div class="terminal-footer">
+              <span id="terminal-meta">Node.js 20+ · Zero npm dependencies</span>
+              <span class="term-status" id="terminal-status">EXIT 0 · VERIFIED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facts Ledger -->
+      <section class="facts-strip" aria-label="Repository metrics">
+        <div class="container facts-grid">
+          <div class="fact-item">
+            <div class="fact-value">10</div>
+            <div class="fact-label">Production skills across 2 packs</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">5</div>
+            <div class="fact-label">Zero-dependency Node CLI scripts</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">49–85</div>
+            <div class="fact-label">Lines per SKILL.md entry file</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">18</div>
+            <div class="fact-label">Focused on-demand reference docs</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-value">MIT</div>
+            <div class="fact-label">Open-source core, CI-validated</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Skill Catalog -->
+      <section class="section" id="catalog">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Interactive Skill Index</p>
+              <h2 class="section-title">Distilled from real shipping bugs, not prompt fluff.</h2>
+              <p class="section-sub">
+                Filter by domain or search by tool, copy a one-line install command, or open any skill to inspect its exact
+                routing frontmatter, references, and bundled scripts.
+              </p>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter skills by pack or capability">
+              <button type="button" class="filter-btn" id="filter-all" aria-pressed="true" data-filter="all">
+                All (10)
+              </button>
+              <button type="button" class="filter-btn" id="filter-mobile" aria-pressed="false" data-filter="mobile-ci">
+                Mobile &amp; CI (5)
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                id="filter-backend"
+                aria-pressed="false"
+                data-filter="backend-reliability"
+              >
+                Backend &amp; Reliability (5)
+              </button>
+              <button type="button" class="filter-btn" id="filter-cli" aria-pressed="false" data-filter="with-script">
+                With CLI Script (5)
+              </button>
+            </div>
+
+            <div class="search-wrap">
+              <svg
+                class="search-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="catalog-search"
+                class="search-input"
+                placeholder="Search skills (gradle, .net, p95, retry)..."
+                aria-label="Search skills"
+              />
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Progressive Disclosure Architecture -->
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Progressive Disclosure Design</p>
+              <h2 class="section-title">Engineered to protect your agent's context window.</h2>
+              <p class="section-sub">
+                Every skill strictly follows the <a href="https://agentskills.io/specification" target="_blank" rel="noreferrer" style="text-decoration: underline;">agentskills.io specification</a> so
+                your agent stays sharp on long tasks instead of drowning in 2,000-line prompt walls.
+              </p>
+            </div>
+          </div>
+
+          <div class="tiers-grid">
+            <article class="tier-col">
+              <span class="tier-num">TIER 01 · STARTUP DISCOVERY</span>
+              <h3 class="tier-title">Routing-Rule Frontmatter</h3>
+              <p class="tier-desc">
+                Only <code>name</code> and <code>description</code> load at session startup. Every description pairs
+                explicit triggers (<em>"Use when..."</em>) with negative boundaries (<em>"Do not use for..."</em>) to eliminate
+                accidental activation.
+              </p>
+              <div class="tier-budget">~100 tokens · Loaded per skill at boot</div>
+            </article>
+
+            <article class="tier-col">
+              <span class="tier-num">TIER 02 · ON ACTIVATION</span>
+              <h3 class="tier-title">Compact Core Playbook</h3>
+              <p class="tier-desc">
+                Once matched, the agent loads <code>SKILL.md</code>—strictly kept between 49 and 85 lines of non-negotiable
+                invariants, ordered steps, pitfall tables, and verification gates.
+              </p>
+              <div class="tier-budget">49–85 lines · Under 18% of spec 500-line cap</div>
+            </article>
+
+            <article class="tier-col">
+              <span class="tier-num">TIER 03 · ON DEMAND</span>
+              <h3 class="tier-title">References &amp; Executable Scripts</h3>
+              <p class="tier-desc">
+                Deep code patterns live one level deep in <code>references/</code>, while mechanical audits (YAML, bash syntax,
+                .NET boundaries, HTTP p95 latency) run deterministically via Node.js 20+ scripts.
+              </p>
+              <div class="tier-budget">0 npm dependencies · Exact exit codes (0 / 1)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open-Core & Pro Packs -->
+      <section class="section" id="open-core">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Open-Core &amp; Upcoming Pro Packs</p>
+              <h2 class="section-title">Free MIT foundation today. Specialized Pro packs next.</h2>
+              <p class="section-sub">
+                Start with all 10 production skills free under MIT. Teams needing deeper domain automation, private
+                framework update streams, or bespoke skills can request early Pro access.
+              </p>
+            </div>
+          </div>
+
+          <div class="tiers-compare">
+            <article class="plan-card">
+              <span class="plan-label">Open-Source Core</span>
+              <h3 class="plan-title">Public Skills Pack</h3>
+              <p class="plan-price">$0 · MIT License · Forever free</p>
+              <p class="plan-desc">
+                Everything in <code>aedriansagap/agent-skills</code>—public, auditable, CI-tested, and installable in one command.
+              </p>
+              <ul class="plan-list">
+                <li><span class="plan-check" aria-hidden="true">+</span><span>All 10 production skills across Wave 1 &amp; Wave 2</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>5 zero-dependency Node.js CLI auditors &amp; regression gates</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>Native support for skills.sh, Claude Code Marketplace, Gemini CLI &amp; Antigravity</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>Full source code, unit tests &amp; GitHub Actions validation CI</span></li>
+              </ul>
+              <div class="plan-actions">
+                <a href="#top" class="btn btn-primary" id="plan-free-install">Install Free Pack</a>
+                <a
+                  href="https://github.com/aedriansagap/agent-skills"
+                  class="btn btn-outline"
+                  target="_blank"
+                  rel="noreferrer"
+                >Star on GitHub</a>
+              </div>
+            </article>
+
+            <article class="plan-card plan-pro">
+              <span class="plan-label">Upcoming · Gumroad &amp; Agensi</span>
+              <h3 class="plan-title">Pro Domain Suites</h3>
+              <p class="plan-price">Early Access Waitlist · Commercial &amp; Team Licenses</p>
+              <p class="plan-desc">
+                Deep enterprise workflows, scaffold generators, evaluation test harnesses, and continuous SDK migration updates.
+              </p>
+              <ul class="plan-list">
+                <li><span class="plan-check" aria-hidden="true">+</span><span>Enterprise .NET 9/10 + SQL Server VSA &amp; Zero-Downtime Migration Suite</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>End-to-End Mobile Release &amp; Store Compliance Automation (iOS + Android)</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>Automated Skill Eval Harnesses measuring real pass rates across models</span></li>
+                <li><span class="plan-check" aria-hidden="true">+</span><span>Private repository access, priority skill requests &amp; commercial team seats</span></li>
+              </ul>
+              <div class="plan-actions">
+                <a
+                  href="https://github.com/aedriansagap/agent-skills/issues/new?template=skill-request.md&title=%5BPro%20Waitlist%20%2F%20Skill%20Request%5D%20"
+                  class="btn btn-accent"
+                  id="plan-pro-request"
+                  target="_blank"
+                  rel="noreferrer"
+                >Request a Skill / Join Pro Waitlist</a>
+                <a
+                  href="https://github.com/aedriansagap/agent-skills/blob/main/docs/DISTRIBUTION_AND_MONETIZATION.md"
+                  class="btn btn-outline"
+                  target="_blank"
+                  rel="noreferrer"
+                >Read Roadmap</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          Built by <strong>Aedrian Sagap</strong> · Open-standard Agent Skills (<code>v1.1.0</code>) · MIT Licensed
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/aedriansagap/agent-skills" target="_blank" rel="noreferrer">Repository</a>
+          <a href="https://github.com/aedriansagap/agent-skills/releases" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://agentskills.io/specification" target="_blank" rel="noreferrer">agentskills.io Spec</a>
+          <a href="https://github.com/aedriansagap/agent-skills/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a>
+          <a href="https://github.com/aedriansagap/agent-skills/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Skill Inspector Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="drawer"
+      id="skill-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">skill-name</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close skill inspector">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
