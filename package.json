@@ -1,0 +1,30 @@
+{
+  "name": "@aedriansagap/agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-grade AI Agent Skills following the agentskills.io open standard.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aedriansagap/agent-skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "agentskills",
+    "expo",
+    "react-native",
+    "github-actions",
+    "claude-code",
+    "codex",
+    "antigravity"
+  ]
+}

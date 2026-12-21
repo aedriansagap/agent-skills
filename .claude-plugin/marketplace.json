@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "aedriansagap-skills",
+  "description": "Battle-tested AI Agent Skills for Expo/React Native APK releases, offline query caching, GitHub Actions CI hardening, monolith screen refactoring, and Agent Skills spec validation.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Aedrian Sagap",
+    "url": "https://github.com/aedriansagap"
+  },
+  "plugins": [
+    {
+      "name": "mobile-ci-pack",
+      "displayName": "Mobile & CI Production Pack",
+      "description": "All 5 starter skills: Expo Android APK releases, React Native offline query cache, PR CI hardening, monolith screen refactoring, and Agent Skills validation.",
+      "version": "1.0.0",
+      "category": "engineering",
+      "tags": ["expo", "react-native", "github-actions", "testing", "skills"],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/expo-android-apk-release",
+        "./skills/react-native-offline-cache",
+        "./skills/pr-ci-hardener",
+        "./skills/monolith-screen-refactor",
+        "./skills/skill-auditor-validator"
+      ]
+    },
+    {
+      "name": "expo-android-apk-release",
+      "displayName": "Expo Android APK Release",
+      "description": "Zero-EAS GitHub Actions standalone Android APK build, Gradle 9 + Maven Central mirror fixes, keystore signing, and GitHub Releases publishing.",
+      "version": "1.0.0",
+      "category": "mobile",
+      "tags": ["expo", "android", "apk", "gradle", "github-actions"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/expo-android-apk-release"]
+    },
+    {
+      "name": "react-native-offline-cache",
+      "displayName": "React Native Offline Cache & Secure Auth",
+      "description": "Offline-first TanStack Query AsyncStorage persistence with privacy allowlists plus expo-secure-store token storage and migration.",
+      "version": "1.0.0",
+      "category": "mobile",
+      "tags": ["react-native", "expo", "tanstack-query", "offline", "secure-store"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/react-native-offline-cache"]
+    },
+    {
+      "name": "pr-ci-hardener",
+      "displayName": "PR CI Workflow Hardener",
+      "description": "Audits and hardens GitHub Actions workflows with least-privilege permissions, concurrency groups, shell syntax validation, and test gates.",
+      "version": "1.0.0",
+      "category": "devops",
+      "tags": ["github-actions", "ci", "security", "devops"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/pr-ci-hardener"]
+    },
+    {
+      "name": "monolith-screen-refactor",
+      "displayName": "Monolith Screen Refactor",
+      "description": "Decomposes 1,000+ line React and React Native screens into focused components with state-reset keying and RNTL v14 regression tests.",
+      "version": "1.0.0",
+      "category": "refactoring",
+      "tags": ["react", "react-native", "refactoring", "testing", "rntl"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/monolith-screen-refactor"]
+    },
+    {
+      "name": "skill-auditor-validator",
+      "displayName": "Agent Skill Auditor & Validator",
+      "description": "Validates and scores any SKILL.md package against the agentskills.io specification, progressive disclosure limits, and relative links.",
+      "version": "1.0.0",
+      "category": "tooling",
+      "tags": ["agentskills", "skill-md", "validation", "quality"],
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/skill-auditor-validator"]
+    }
+  ]
+}
